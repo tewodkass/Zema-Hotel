@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-zema-navy: #06234b;
+  --color-zema-navy-light: #0d346b;
+  --color-zema-gold: #d99b16;
+  --color-zema-gold-light: #f2b729;
+  --color-zema-cream: #fdfaf3;
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-22px) translateX(14px) scale(1.12);
+    opacity: 0.65;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 11s ease-in-out infinite;
+}
+
+.animate-float-orb {
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.animate-float-orb-delayed {
+  animation: floatOrb 11s ease-in-out 2s infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.7s ease-out both;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.dark .admin-shell .bg-white {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+.dark .admin-shell .zema-logo-box {
+  background-color: #ffffff;
+}
+
+.dark .admin-shell .bg-slate-50,
+.dark .admin-shell .bg-slate-50\/70 {
+  background-color: #1e293b;
+}
+
+.dark .admin-shell .text-\[\#06234b\],
+.dark .admin-shell .text-slate-900,
+.dark .admin-shell .text-slate-800 {
+  color: #f8fafc;
+}
+
+.dark .admin-shell .text-slate-700,
+.dark .admin-shell .text-slate-600,
+.dark .admin-shell .text-slate-500 {
+  color: #cbd5e1;
+}
+
+.dark .admin-shell .ring-slate-200,
+.dark .admin-shell .border-slate-200,
+.dark .admin-shell .border-slate-100,
+.dark .admin-shell .divide-slate-200 > :not(:first-child),
+.dark .admin-shell .divide-slate-100 > :not(:first-child) {
+  border-color: #334155;
+  --tw-ring-color: #334155;
+}
+
+.dark .admin-shell input,
+.dark .admin-shell select,
+.dark .admin-shell textarea {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
